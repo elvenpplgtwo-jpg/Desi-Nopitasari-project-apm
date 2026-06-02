@@ -15,7 +15,12 @@ class CreateUsersTable extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            $table->string('nik', 50)->unique();
             $table->string('name');
+            $table->enum('jeniskelamin', ['laki-laki', 'perempuan']);
+            $table->text('alamat');
+            $table->string('notelepon', 20);
+            $table->enum('role', ['Masyarakat', 'Petugas', 'Admin'])->default('Masyarakat');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
