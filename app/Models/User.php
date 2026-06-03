@@ -46,4 +46,12 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+    //relasi ke table pengaduan
+    public function pengaduan(){
+        return $this->hasMany('pengaduan','masyarakat_id','id');
+    }
+    // relasi ke table tanggapan :v
+    public function tanggapan(){
+        return $this->hasMany('tanggapan','users_id','id');
+    }
 }
