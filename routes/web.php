@@ -39,9 +39,10 @@ Route::get('/generatereport/rekap', [GenerateReportController::class, 'rekap']);
 Route::get('/profile', [ProfileController::class, 'index']);
 Route::get('/profile/detail', [ProfileController::class, 'detail']);
 Route::get('/loginadmin', [LoginAdminController::class, 'index']);
-
+Route::post('/laporanmasuk/update-status/{id}',[LaporanMasukController::class,'updateStatus']);
 Route::resource('/pengaduanku', UserPengaduankuController::class);
 Route::get('/profileuser', [UserProfileController::class, 'index']);
 
 //authentication admin
 Route::post('/authadmin', [LoginAdminController::class, 'authadmin']);
+Route::any('/dataTableLaporan', [LaporanMasukController::class, 'getDataLaporan']);

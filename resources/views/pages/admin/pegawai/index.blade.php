@@ -19,47 +19,31 @@
                                             <th>#</th>
                                             <th>NIK</th>
                                             <th>Nama</th>
+                                            <th>Jenis_Kelamin</th>
+                                            <th>No_Telepon</th>
+                                            <th>Alamat</th>
+                                            <th>Email</th>
                                             <th>Jabatan</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        @foreach($pegawai as $index => $p)
                                         <tr>
-                                            <td>1</td>
-                                            <td>3207172222000000</td>
-                                            <td>Lukman</td>
-                                            <td>Admin</td>
+                                            <td>{{ $index + 1 }}</td>
+                                            <td>{{ $p->nik }}</td>
+                                            <td>{{ $p->nama }}</td>
+                                            <td>{{ $p->jenis_kelamin }}</td>
+                                            <td>{{ $p->no_telepon }}</td>
+                                            <td>{{ $p->alamat }}</td>
+                                            <td>{{ $p->email }}</td>
+                                            <td>{{ $p->jabatan }}</td>
                                             <td>
-                                                <a href="/pegawai/1/edit" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
+                                                <a href="/pegawai/{{ $p->id }}/edit" class="btn btn-warning btn-xs" title="Edit Pegawai"><li class="fa fa-edit"></li></a>
+                                                <a href="" class="btn btn-primary btn-xs" title="Detail Pegawai"><li class="fa fa-list"></li></a>
                                             </td>
                                         </tr>
-                                        <tr>
-                                            <td>2</td>
-                                            <td>3207172222000000</td>
-                                            <td>Fery</td>
-                                            <td>Petugas</td>
-                                            <td>
-                                                <a href="pegawai-detail.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>3</td>
-                                            <td>3207172222000000</td>
-                                            <td>Samsu</td>
-                                            <td>Admin</td>
-                                            <td>
-                                                <a href="pegawai-detail.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
+                                        @endforeach
                                     </tbody>
                                 </table>
                             </div>

@@ -23,29 +23,18 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>1</td>
-                                            <td>Kekerasan</td>
-                                            <td>Deskripsi tentang jenis pengaduan kekerasan</td>
-                                            <td>
-                                                <a href="/kategori/1/edit" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>2</td>
-                                            <td>Pencemaran</td>
-                                            <td>Deskripsi tentang jenis pengaduan Pencemaran Lingkungan</td>
-                                            <td>
-                                                <a href="kategori-add.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                        
+                                    @foreach($kategori as $index => $k)
+                                    <tr>
+                                        <td>{{ $index + 1 }}</td>
+                                        <td>{{ $k->namakategori }}</td>
+                                        <td>{{ $k->deskripsi }}</td>
+                                        <td>
+                                            <a href="/kategori/{{ $k->id }}/edit" class="btn btn-warning btn-xs">
+                                                <li class="fa fa-edit"></li>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    @endforeach
                                     </tbody>
                                 </table>
                             </div>

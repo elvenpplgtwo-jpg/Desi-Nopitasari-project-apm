@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class MasyarakatController extends Controller
 {
@@ -18,6 +19,7 @@ class MasyarakatController extends Controller
             'header'    => 'Masyarakat',
             'breadcrumb1'   => 'Masyarakat',
             'breadcrumb2'   => 'Index',
+            'dataMasyarakat'    => User::where('role','Masyarakat')->get()
         ]);
     }
 
@@ -44,7 +46,27 @@ class MasyarakatController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'textNik'       => 'required|unique:users,nik',
+            'textNama'      => 'required',
+            'selectJenisKelamin'    =>'required',
+            'textNoTelepon' => 'required',
+            'textAlamat'    => 'required',
+            'textEmail'     => 'required|unique:users,email',
+            'textPassword'  => 'required'
+        ]);
+        $dataSimpanMasyarakat = [
+            'nik'       => $request->textNik,
+            'name'      => $request->textNama,
+            'jeniskelamin'  => $request->selectJenisKelamin,
+            'notelepon'     => $request->textNoTelepon,
+            'alamat'        => $request->textAlamat,
+            'email'         => $request->textEmail,
+            'password'      => bcrypt($request->textPassword),
+            'role'          => 'Masyarakat'
+        ];
+        User::create($dataSimpanMasyarakat);
+        return redirect('/masyarakat');
     }
 
     /**
@@ -71,6 +93,7 @@ class MasyarakatController extends Controller
             'header'    => 'Masyarakat',
             'breadcrumb1'   => 'Masyarakat',
             'breadcrumb2'   => 'Edit',
+            'dataMasyarakat'     => User::where('id',$id)->first()
         ]);
     }
 
@@ -83,7 +106,33 @@ class MasyarakatController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+         $request->validate([
+            'textNik'       => 'required|unique:users,nik',$id,
+            'textNama'      => 'required',
+            'selectJenisKelamin'    =>'required',
+            'textNoTelepon' => 'required',
+            'textAlamat'    => 'required',
+            'textEmail'     => 'required|unique:users,email',$id,
+            'textPassword'  => 'required'
+        ]);
+
+        if($request->textPassword == ''){
+            $password = $request->password_lama;
+        }else{
+            $password = bcrypt($request->textPassword);
+        }
+        $dataSimpanMasyarakat = [
+            'nik'       => $request->textNik,
+            'name'      => $request->textNama,
+            'jeniskelamin'  => $request->selectJenisKelamin,
+            'notelepon'     => $request->textNoTelepon,
+            'alamat'        => $request->textAlamat,
+            'email'         => $request->textEmail,
+            'password'      => bcrypt($request->textPassword),
+            'role'          => 'Masyarakat'
+        ];
+        User::where('id', $id)->update($dataSimpanMasyarakat);
+        return redirect('/masyarakat');
     }
 
     /**

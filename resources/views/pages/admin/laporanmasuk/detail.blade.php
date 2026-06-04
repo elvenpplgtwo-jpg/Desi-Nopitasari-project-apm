@@ -9,6 +9,9 @@
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
+                                <form action="/laporanmasuk/update-status/{{ $data->id }}" method="POST">
+                                    @csrf
+                                
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="row">
@@ -16,7 +19,7 @@
                                                 <label for="judulPengaduan">Judul</label>
                                             </div>
                                             <div class="col-sm-6">
-                                                : Limbah Pabrik ABCD
+                                                : {{ $data->judul }}
                                             </div>
                                         </div>
                                         <div class="row">
@@ -24,7 +27,7 @@
                                                 <label for="judulPengaduan">Kategori Pengaduan</label>
                                             </div>
                                             <div class="col-sm-6">
-                                                : Pencemaran
+                                                : {{ $data->namakategori }}
                                             </div>
                                         </div>
                                         <div class="row">
@@ -32,7 +35,7 @@
                                                 <label for="tanggalLaporan">Tanggal Laporan</label>
                                             </div>
                                             <div class="col-sm-6">
-                                                : 22 Oktober 2024
+                                                : {{ $data->tanggalpengaduan }}
                                             </div>
                                         </div>
                                     </div>
@@ -42,7 +45,7 @@
                                                 <label for="namaPelapor">NIK Pelapor</label>
                                             </div>
                                             <div class="col-sm-6">
-                                                : 332071724056655
+                                                : {{ $data->nik }}
                                             </div>
                                         </div>
                                         <div class="row">
@@ -50,7 +53,7 @@
                                                 <label for="namaPelapor">Nama Pelapor</label>
                                             </div>
                                             <div class="col-sm-6">
-                                                : Lukman
+                                                : {{ $data->name }}
                                             </div>
                                         </div>
                                         <div class="row">
@@ -58,16 +61,16 @@
                                                 <label for="statusLaporan">Status</label>
                                             </div>
                                             <div class="col-sm-6">
-                                                <select name="selectStatus" id="select" class="form-control">
-                                                    <option value="">Proses</option>
-                                                    <option value="">Selesai</option>
+                                                <select name="status" class="form-control">
+                                                    <option value="Proses" {{ $data->status == 'Proses' ? 'selected' : '' }}>Proses</option>
+                                                    <option value="Selesai" {{ $data->status == 'Selesai' ? 'selected' : '' }}>Selesai</option>
                                                 </select>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-12 mt-3">
-                                    <a href="/laporan-masuk.html" class="btn btn-outline-secondary btn-md btn-block"> <li class="fa fa-retweet"></li> Update Status</a>
+                                    <button type="submit" class="btn btn-outline-secondary btn-md btn-block"> <li class="fa fa-retweet"></li> Update Status</button>
                                 </div>
                                 <hr>
                                 <div class="row">
@@ -115,7 +118,7 @@
                                         </form>
                                     </div>
                                 </div>
-
+                                </form>
                             </div>
                             <!-- /.card-body -->
                         </div>

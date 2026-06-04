@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pegawai;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 
 class PegawaiController extends Controller
@@ -12,14 +14,17 @@ class PegawaiController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    {
-        return view('pages.admin.pegawai.index',[
-             'title'     => 'APM | Pegawai',
-            'header'    => 'Pegawai',
-            'breadcrumb1'   => 'Pegawai',
-            'breadcrumb2'   => 'Index',
-        ]);
-    }
+        {
+            $pegawai = Pegawai::all();
+
+            return view('pages.admin.pegawai.index',[
+                'title' => 'APM | Pegawai',
+                'header' => 'Pegawai',
+                'breadcrumb1' => 'Pegawai',
+                'breadcrumb2' => 'Index',
+                'pegawai' => $pegawai
+            ]);
+        }
 
     /**
      * Show the form for creating a new resource.
@@ -43,9 +48,21 @@ class PegawaiController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    {
-        //
-    }
+        
+        {
+            Pegawai::create([
+                'nik' => $request->textNik,
+                'nama' => $request->textNama,
+                'jenis_kelamin' => $request->selectJenisKelamin,
+                'no_telepon' => $request->textNoTelepon,
+                'alamat' => $request->textAlamat,
+                'email' => $request->textEmail,
+                'password' => Hash::make($request->textPassword),
+                'jabatan' => $request->selectJabatan,
+            ]);
+
+            return redirect('/pegawai')->with('success', 'Data berhasil ditambahkan');
+        }
 
     /**
      * Display the specified resource.
@@ -65,14 +82,17 @@ class PegawaiController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
-    {
-        return view('pages.admin.pegawai.edit',[
-             'title'     => 'APM | Pegawai',
-            'header'    => 'Pegawai',
-            'breadcrumb1'   => 'Pegawai',
-            'breadcrumb2'   => 'Edit',
-        ]);
-    }
+        {
+            $pegawai = Pegawai::findOrFail($id);
+
+            return view('pages.admin.pegawai.edit',[
+                'title' => 'APM | Pegawai',
+                'header' => 'Pegawai',
+                'breadcrumb1' => 'Pegawai',
+                'breadcrumb2' => 'Edit',
+                'pegawai' => $pegawai
+            ]);
+        }
 
     /**
      * Update the specified resource in storage.
@@ -82,9 +102,21 @@ class PegawaiController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
-    {
-        //
-    }
+        {
+            $pegawai = Pegawai::findOrFail($id);
+
+            $pegawai->update([
+                'nik' => $request->textNik,
+                'nama' => $request->textNama,
+                'jenis_kelamin' => $request->selectJenisKelamin,
+                'no_telepon' => $request->textNoTelepon,
+                'alamat' => $request->textAlamat,
+                'email' => $request->textEmail,
+                'jabatan' => $request->selectJabatan,
+            ]);
+
+            return redirect('/pegawai')->with('success', 'Data berhasil diupdate');
+        }
 
     /**
      * Remove the specified resource from storage.
